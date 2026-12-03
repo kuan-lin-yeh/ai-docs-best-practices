@@ -1,10 +1,10 @@
 # AI Docs Best Practices
 
-Cross-project objective best practices for authoring AI-facing project instructions (`CLAUDE.md` / `AGENTS.md`) and enforcing documentation verification discipline.
+Cross-project objective best practices for authoring AI-facing project instructions (`AGENTS.md` / `CLAUDE.md` / `GEMINI.md`) and enforcing documentation verification discipline.
 
 ## Contents
 
-- [`claude-md-best-practices.md`](claude-md-best-practices.md) — Official Anthropic guidance for `CLAUDE.md` / `AGENTS.md` (verbatim quotes + source links).
+- [`agents-md-best-practices.md`](agents-md-best-practices.md) — External vendor guidance from Anthropic, OpenAI, and Google for project-instructions files.
 - [`doc-accuracy.md`](doc-accuracy.md) — Strict verification discipline for AI-facing docs and code comments (compile-test/runtime-test claims, verbatim quotes, source-grounding, best-practices vs project-conventions split).
 
 ## Usage via `git subtree`

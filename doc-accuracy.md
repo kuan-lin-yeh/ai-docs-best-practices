@@ -1,6 +1,6 @@
 # Documentation Accuracy — Strict Verification Required
 
-Project docs under `docs/`, any AI-facing instruction (`AGENTS.md`, `CLAUDE.md`), and the **XML doc comments (`///`) and behavioural inline (`//`) comments in `.cs` source** become the **absolute reference** for subsequent AI work. Loose phrasings compound across sessions; small inaccuracies mislead future work for months. This doc captures the verification discipline that authors must apply before publishing.
+Project docs under `docs/`, any AI-facing instruction (`AGENTS.md`), and the **XML doc comments (`///`) and behavioural inline (`//`) comments in `.cs` source** become the **absolute reference** for subsequent AI work. Loose phrasings compound across sessions; small inaccuracies mislead future work for months. This doc captures the verification discipline that authors must apply before publishing.
 
 ---
 
@@ -8,7 +8,7 @@ Project docs under `docs/`, any AI-facing instruction (`AGENTS.md`, `CLAUDE.md`)
 
 When documenting compiler or runtime behaviour, do not paraphrase from memory — produce a minimal reproducer and run it.
 
-**Example.** While drafting `docs/csharp-nullable-reference-types.md` §2a ("Disallowed positions for `T?`"), each candidate row was checked against a temporary .NET 8 csproj. Three of the four original entries were rejected by the compiler with the expected error codes (CS1521 / CS8628 / CS8650). The fourth (`String?.Empty`) failed with CS0119 / CS1525 — null-conditional operator misuse, an entirely different error class — and was reclassified rather than left in the disallowed-positions table.
+**Example.** While drafting a C# Nullable Reference Types guide (§ "Disallowed positions for `T?`"), each candidate row was checked against a temporary .NET 8 csproj. Three of the four original entries were rejected by the compiler with the expected error codes (CS1521 / CS8628 / CS8650). The fourth (`String?.Empty`) failed with CS0119 / CS1525 — null-conditional operator misuse, an entirely different error class — and was reclassified rather than left in the disallowed-positions table.
 
 The cost of compiling four short programs is minutes; the cost of a wrong claim in an AI-reference doc is months of misdirected future work.
 
@@ -22,7 +22,7 @@ For runtime claims about framework behaviour or generated source, the analogue i
 
 When citing a vendor or standards body (Microsoft, Unity, the JS Redux project, JetBrains), copy the source's exact wording rather than rephrasing into stronger claims.
 
-**Example.** A draft of `docs/csharp-nullable-reference-types.md` §2b stated:
+**Example.** A draft of a C# Nullable Reference Types guide stated:
 
 > Microsoft endorses **exactly two** use cases for `!`.
 
@@ -95,10 +95,10 @@ porting agent has read the source doc but cannot reliably tell which referenced 
 target codebase and which do not — it tends to invent plausibly-named C# types that fit the rule
 being illustrated, with no guarantee they exist.
 
-**Example.** A bootstrap-core → redux-unity port of `jetbrains-public-api-annotation.md` shipped
-with four fabricated class names (`AsyncThunkBase<TArgument, TResult>`, `SliceMetadata`,
-`DevToolsInstrument`, `ProfilerMarkers`). A separate port of `csharp-nullable-reference-types.md`
-shipped with three more (`ActionEnvelope`, `DevToolsConfig`, `ActionTraceEntry`). Each was a
+**Example.** A cross-project port of a `[PublicAPI]` annotation guide shipped
+with four fabricated class names (`MyThunkBase<TArgument, TResult>`, `SliceMetadata`,
+`InstrumentHelper`, `ProfilerMarkers`). A separate port of an NRT guide
+shipped with three more (`ActionEnvelope`, `ToolsConfig`, `TraceEntry`). Each was a
 plausible-looking C# type that fit the surrounding rule — and none existed in the codebase.
 
 ### Required pre-publish sweep
@@ -136,7 +136,7 @@ When an audit agent reports "no findings", that is structurally **harder** to ve
 positive-finding report. A positive report can be spot-checked claim-by-claim; a negative report
 provides nothing to spot-check, and the surface-level absence of issues feels reassuring.
 
-**Example.** During a redux-unity doc audit, Pass F (errata sweep delegated to an Explore agent)
+**Example.** During a documentation audit, an automated errata sweep delegated to an Explore agent
 returned "(clean)" — claiming all type / method / file-path references in 7 ported docs were
 verified. A 90-second spot-check against the filesystem disproved this immediately: 8 fabricated
 type names existed in the docs the agent had just declared clean. Per the rule "If a spot-check
